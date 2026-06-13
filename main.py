@@ -7,7 +7,11 @@ from dotenv import load_dotenv
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
 
 load_dotenv()
-TOKEN = os.getenv("DISCORD_TOKEN")
+raw_token = os.getenv("DISCORD_TOKEN", "")
+TOKEN = raw_token.strip()
+
+logging.info("DISCORD_TOKEN loaded: %s", bool(TOKEN))
+logging.info("DISCORD_TOKEN length: %s", len(TOKEN))
 
 if not TOKEN:
     raise RuntimeError("DISCORD_TOKEN is not set in the environment. Add it to a .env file.")
